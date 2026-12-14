@@ -1,0 +1,4 @@
+risk_category,transactions,fraud_labeled_transactions,transaction_value,fraud_label_rate_pct,share_of_fraud_labels_pct
+Low Risk,3592206,0,264678986060.33,0.0,0.0
+Medium Risk,2706792,6244,630319697296.76,0.2306789734859568,76.0258127359065
+High Risk,63622,1969,249394261402.68,3.094841407060451,23.974187264093512

@@ -1,0 +1,57 @@
+Total Transactions =
+COUNTROWS('transactions_powerbi')
+
+Fraudulent Transactions =
+CALCULATE(
+    [Total Transactions],
+    'transactions_powerbi'[isFraud] = 1
+)
+
+Fraud Rate =
+DIVIDE(
+    [Fraudulent Transactions],
+    [Total Transactions],
+    0
+)
+
+Total Transaction Value =
+SUM('transactions_powerbi'[amount])
+
+Fraud-Labeled Transaction Value =
+CALCULATE(
+    [Total Transaction Value],
+    'transactions_powerbi'[isFraud] = 1
+)
+
+Fraud Value Share =
+DIVIDE(
+    [Fraud-Labeled Transaction Value],
+    [Total Transaction Value],
+    0
+)
+
+High Risk Transactions =
+CALCULATE(
+    [Total Transactions],
+    'transactions_powerbi'[risk_category] = "High Risk"
+)
+
+High Risk Share =
+DIVIDE(
+    [High Risk Transactions],
+    [Total Transactions],
+    0
+)
+
+Medium or High Risk Transactions =
+CALCULATE(
+    [Total Transactions],
+    'transactions_powerbi'[risk_category] IN {"Medium Risk", "High Risk"}
+)
+
+Average Transaction Value =
+AVERAGE('transactions_powerbi'[amount])
+
+Average Risk Score =
+AVERAGE('transactions_powerbi'[risk_score])
+
